@@ -314,7 +314,7 @@ export default class RemoteMediaClient {
 
     return {
       remove: () => {
-        Native.setProgressUpdateInterval(0)
+        Native.setProgressUpdateInterval(0).catch(() => {})
         this.progressUpdateListener?.remove()
         this.progressUpdateListener = undefined
       },
